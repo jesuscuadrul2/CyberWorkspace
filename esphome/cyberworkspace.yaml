@@ -1,0 +1,100 @@
+esphome:
+  name: esphome-web-a18b60
+  friendly_name: Cyberdeck Taller
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+# Habilita el registro de eventos en consola
+logger:
+
+# Habilita la comunicación nativa con Home Assistant
+api:
+  reboot_timeout: 0s
+
+# Habilita las actualizaciones inalámbricas (Over-The-Air)
+ota:
+  - platform: esphome
+
+# Configuración de red
+wifi:
+  ssid: "INFINITUM8DFF_2.4"
+  password: "6uqRe52JsV"
+
+  # Punto de acceso de emergencia por si falla tu internet
+  ap:
+    ssid: "Ultrapiolasfi"
+    password: "(6uqRe52JsV)^-1"
+
+captive_portal:
+
+# =========================================
+# TU MÓDULO DE POTENCIA (LOS 6 RELÉS)
+# =========================================
+switch:
+  # --- RELÉS DE CORRIENTE ALTERNA (AC) ---
+  - platform: gpio
+    pin: 19
+    name: "Taller - Foco"
+    id: relay_foco
+
+  - platform: gpio
+    pin: 18
+    name: "Taller - Cargador"
+    id: relay_cargador
+
+  - platform: gpio
+    pin: 32
+    name: "Taller - Fuente DC"
+    id: relay_fuente_dc
+
+  - platform: gpio
+    pin: 33
+    name: "Taller - Auxiliar AC"
+    id: relay_aux_ac
+
+  # --- RELÉS DE CORRIENTE CONTINUA (DC) ---
+  - platform: gpio
+    pin: 27
+    name: "Taller - Extractor"
+    id: relay_extractor
+
+  - platform: gpio
+    pin: 14
+    name: "Taller - Lámpara UV"
+    id: relay_uv
+
+# =========================================
+# LAZO DE CONTROL Y TELEMETRÍA (AM2301A / DHT22)
+# =========================================
+sensor:
+  - platform: dht
+    pin: 4 
+    model: AM2302 
+    temperature:
+      name: "Taller - Temperatura Drybox"
+    humidity:
+      name: "Taller - Humedad Drybox"
+      id: humedad_drybox
+      
+      on_value_range:
+        # Enciende si sube del 30% (dejamos de perseguir el 20%, el 30% es tu límite de seguridad)
+        - above: 30.0
+          then:
+            - switch.turn_on: relay_extractor
+            
+        # Apaga al bajar del 25% (un rango de 5% es suficiente para evitar el "chattering")
+        - below: 25.0
+          then:
+            - switch.turn_off: relay_extractor
+
+        # Notificación Push al celular si supera el 40%
+        - above: 40
+          then:
+            - homeassistant.service:
+                service: notify.notify
+                data:
+                  title: "⚠️ Alerta Drybox Taller"
+                  message: "La humedad superó el 40%. Revisa los sellos del refrigerador o reactiva la sílica."
