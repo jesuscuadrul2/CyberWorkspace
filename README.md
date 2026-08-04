@@ -45,6 +45,11 @@ Para evitar caídas de tensión bruscas (*brownouts*) causadas por la conmutaci�
 
 ---
 
+## 📐 Diseño de Hardware y Diagrama Eléctrico
+La arquitectura completa de la fuente de poder lineal en cascada, el sistema de regulación térmica y el aislamiento por transistores 2N2222A está documentada en el siguiente esquema:
+
+👉 **[Ver Diagrama Eléctrico y Análisis Térmico detallado](./docs/hardware-schematic.md)**
+
 ## 💻 Firmware: Lógica de Control Edge (ESPHome Snippet)
 
 El siguiente fragmento de configuración demuestra cómo la lógica del lazo de control se ejecuta directamente en el microcontrolador de forma local y autónoma, sin depender de la conectividad de red para proteger los materiales:
@@ -79,3 +84,5 @@ sensor:
                 data:
                   title: "⚠️ Alerta Drybox Taller"
                   message: "La humedad superó el 40%. Revisa sellos o reactiva la sílica."
+
+
