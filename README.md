@@ -48,7 +48,7 @@ Para evitar caídas de tensión bruscas (*brownouts*) causadas por la conmutaci�
 ## 📐 Diseño de Hardware y Diagrama Eléctrico
 La arquitectura completa de la fuente de poder lineal en cascada, el sistema de regulación térmica y el aislamiento por transistores 2N2222A está documentada en el siguiente esquema:
 
-👉 **[Ver Diagrama Eléctrico y Análisis Térmico detallado](./docs/hardware-schematic.md)**
+👉 **[Ver Diagrama Eléctrico y Análisis Térmico detallado](./Docs/hardware-schematic.md)**
 
 ## 💻 Firmware: Lógica de Control Edge (ESPHome Snippet)
 
