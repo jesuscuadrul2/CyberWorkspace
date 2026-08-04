@@ -1,3 +1,6 @@
+# ⚡ Diagrama Eléctrico y Análisis Térmico del Cyberworkshop
+
+```mermaid
 graph TD
     subgraph Etapa de Rectificación y Filtrado
         T[Transformador 24V CT] -->|16V Media Onda| D[Diodos Rectificadores]
